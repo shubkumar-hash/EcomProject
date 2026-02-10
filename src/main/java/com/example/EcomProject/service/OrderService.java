@@ -44,6 +44,12 @@ public class OrderService {
             Product product = productRepo.findById(itemReq.productId())
                     .orElseThrow(() -> new RuntimeException("Product not found"));
 
+            if (product.getStockQuantity() < itemReq.quantity()) {
+                throw new RuntimeException(
+                        "Not enough stock for product: " + product.getName()
+                );
+            }
+
             product.setStockQuantity(product.getStockQuantity() - itemReq.quantity());
             productRepo.save(product);
 
